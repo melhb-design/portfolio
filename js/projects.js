@@ -1,5 +1,5 @@
 // ADD A PROJECT: copy one block below, change the values, save. Images go in assets/images/<category>/<slug>/
-// category: Branding, Social Media, Brand Proposals, Mockups, Web Pages, Thumbnails, Flyers & Menus, Video
+// category: Branding, Social Media, Brand Proposals, Mockups, Web Pages, Thumbnails, Flyers & Menus
 window.PROJECTS=[
 {slug:"project-1",featured:true,title:"[PROJECT NAME] brand identity",category:"Branding",year:"[YEAR]",
  tools:["Illustrator","Photoshop"],role:"[YOUR ROLE]",client:"[CLIENT OR PROJECT TYPE]",
