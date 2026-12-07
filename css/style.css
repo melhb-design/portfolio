@@ -78,3 +78,21 @@ footer{background:var(--ink);color:#fff;padding:18px 0;font-size:1rem}footer .wr
 .tool:nth-child(4n) .mono{background:var(--ink);color:#fff;transform:rotate(4deg)}
 .tool:hover .mono{transform:rotate(0) scale(1.15) translateY(-6px)}
 .note{max-width:60ch}
+
+/* round 4 */
+:root{--olive-dk:#6b6626}
+body{font-size:1.4rem}section{padding:64px 0}
+nav a{font-size:1.2rem}.btn,input,select,textarea{font-size:1.2rem}
+.hero p{max-width:44ch}
+.brand{display:inline-flex;align-items:center;gap:10px;font-family:"Blode Starkly",Georgia,serif;font-size:1.3rem;color:var(--ink);text-decoration:none}.mk{flex:none}
+.card h3,.tg h3{font-family:"Browallia New",Tahoma,sans-serif;font-weight:700;font-size:1.5rem}
+.tg h3{color:var(--olive-dk);text-transform:uppercase;letter-spacing:.08em;font-size:1.1rem}
+@media(min-width:900px){#featured{grid-template-columns:repeat(3,1fr)}#featured .tile:first-child{grid-column:span 2;grid-row:span 2;aspect-ratio:auto;min-height:420px}}
+.tgrid{display:grid;gap:0 56px}@media(min-width:900px){.tgrid{grid-template-columns:1fr 1fr}.tgrid .tg:first-child{grid-column:1/-1}}
+.deck{display:flex;gap:18px;overflow-x:auto;scroll-snap-type:x mandatory;padding:6px 6px 14px;scrollbar-width:thin;scrollbar-color:var(--olive) transparent}
+.deck>*{flex:0 0 min(80%,440px);aspect-ratio:16/9;scroll-snap-align:start;box-shadow:var(--sh)}
+.deck:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+.sticker-wrap{position:relative;height:100%;min-height:260px}.sticker-wrap .ph{min-height:260px}.sticker{position:absolute;right:-16px;top:-22px;animation:spin 60s linear infinite;background:#fff;border-radius:50%;padding:6px;box-shadow:var(--sh)}
+.contact{display:grid;gap:32px;margin-top:20px}@media(min-width:900px){.contact{grid-template-columns:1.25fr 1fr;align-items:start}}
+.contact form{max-width:none}.info p{margin:0 0 14px}.info h3{margin-bottom:12px}
+.fl{display:flex;align-items:center;gap:10px}
