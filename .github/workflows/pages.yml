@@ -1,0 +1,86 @@
+name: Build and deploy portfolio
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+concurrency:
+  group: pages
+  cancel-in-progress: true
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.d.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Generate js/projects.js from the image folders
+        run: |
+          python3 - <<'PY'
+          import os, re, json, datetime
+          IMG = re.compile(r'\.(webp|jpe?g|png|avif|gif)$', re.I)
+          CATS = {"branding":"Branding","social-media":"Social Media","brand-proposals":"Brand Proposals","mockups":"Mockups","web-pages":"Web Pages","thumbnails":"Thumbnails","flyers-menus":"Flyers & Menus"}
+          nat = lambda s: [int(t) if t.isdigit() else t.lower() for t in re.split(r'(\d+)', s)]
+          clean = lambda s: re.sub(r'\s+', ' ', re.sub(r'[-_]+', ' ', re.sub(r'\.\w+$', '', s))).strip()
+          nice = lambda s: re.sub(r'\b[a-z]', lambda m: m.group().upper(), clean(s))
+          root = 'assets/images'
+          P = []
+          for cat in (sorted(os.listdir(root)) if os.path.isdir(root) else []):
+              cd = os.path.join(root, cat)
+              if cat not in CATS or not os.path.isdir(cd):
+                  continue
+              for proj in sorted(os.listdir(cd)):
+                  pd = os.path.join(cd, proj)
+                  if not os.path.isdir(pd):
+                      continue
+                  files = sorted([f for f in os.listdir(pd) if IMG.search(f)], key=nat)
+                  if not files:
+                      continue
+                  info = {}
+                  ip = os.path.join(pd, 'info.txt')
+                  if os.path.exists(ip):
+                      for line in open(ip, encoding='utf-8'):
+                          if ':' in line:
+                              k, v = line.split(':', 1)
+                              info[k.strip().lower()] = v.strip()
+                  g = lambda k, d='': info.get(k, d)
+                  ci = next((i for i, f in enumerate(files) if re.search('cover|overview', f, re.I)), 0)
+                  cover = files.pop(ci)
+                  title = g('title') or nice(proj)
+                  try:
+                      order = int(g('order', '999'))
+                  except ValueError:
+                      order = 999
+                  P.append({
+                      "slug": re.sub(r'[^a-z0-9]+', '-', proj.lower()).strip('-'),
+                      "featured": g('featured').lower() in ('yes', 'true', '1'),
+                      "title": title, "category": CATS[cat],
+                      "year": g('year') or str(datetime.date.today().year),
+                      "tools": [t.strip() for t in g('tools').split(',') if t.strip()],
+                      "role": g('role'), "client": g('client'),
+                      "cover": f"{root}/{cat}/{proj}/{cover}",
+                      "coverAlt": g('alt') or f"{title}: {clean(cover)}",
+                      "gallery": files, "link": g('link'), "caption": g('caption'),
+                      "problem": g('problem'), "approach": g('approach'),
+                      "deliverables": g('deliverables'), "summary": g('summary'),
+                      "outcome": g('outcome'), "_o": order})
+          P.sort(key=lambda p: (p["_o"], not p["featured"], p["title"].lower()))
+          for p in P:
+              del p["_o"]
+          if P:
+              open('js/projects.js', 'w', encoding='utf-8').write('// AUTO-GENERATED on deploy from assets/images\nwindow.PROJECTS=' + json.dumps(P, indent=1, ensure_ascii=False) + ';\n')
+              print(len(P), 'projects written')
+          else:
+              print('No project folders found; keeping existing js/projects.js')
+          PY
+          rm -rf tools
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: .
+      - id: d
+        uses: actions/deploy-pages@v4
