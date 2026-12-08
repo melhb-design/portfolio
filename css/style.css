@@ -98,3 +98,7 @@ nav a{font-size:1.2rem}.btn,input,select,textarea{font-size:1.2rem}
 .fl{display:flex;align-items:center;gap:10px}
 
 #cs .grid .tile img{object-fit:contain;background:var(--soft)}
+
+.gbtn{border:0;padding:0;cursor:zoom-in;font:inherit;width:100%;display:block}
+.lb img{max-width:90vw}
+#lbp,#lbn{top:50%;transform:translateY(-50%)}#lbp{left:12px;right:auto}#lbn{right:12px}#lbp:hover,#lbn:hover{transform:translateY(-50%)}
