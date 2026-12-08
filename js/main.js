@@ -22,7 +22,7 @@ if(cs){const i=P.findIndex(p=>p.slug==cs),p=P[i];if(!p&&$("#cs"))$("#cs").innerH
  $("#cs").innerHTML=`<h1>${p.title}</h1><p>${p.client} · ${p.year} · ${p.role} · ${p.tools.join(", ")}</p>
  <div class="tile" style="aspect-ratio:16/9"><img src="../${p.cover}" alt="${p.coverAlt}" width="1600" height="900" onerror="${ph("upload 1600×900 hero",p.cover)}"></div>
  ${[["Problem",p.problem],["Approach",p.approach],["Deliverables",p.deliverables],["Result",p.outcome]].filter(x=>x[1]).map(([h,t])=>`<h2>${h}</h2><p>${t}</p>`).join("")}
- <div class="grid">${(p.gallery.length?p.gallery:["process-1.webp","process-2.webp"]).map((s,gi)=>`<div class="tile"><img src="../${dir}${s}" alt="${p.title}: image ${gi+1}" width="1600" height="1200" loading="lazy" onerror="${ph("upload process visual",dir+s)}"></div>`).join("")}</div>`;
+ <div class="grid">${(p.gallery.length?p.gallery:["process-1.webp","process-2.webp"]).map((s,gi)=>`<div class="tile"><img src="../${dir}${s}" alt="${s.replace(/\.\w+$/,"").replace(/[-_]+/g," ")}" width="1600" height="1200" loading="lazy" onerror="${ph("upload process visual",dir+s)}"></div>`).join("")}</div>`;
  const n=P[(i+1)%P.length];$("#next").href="project.html?p="+n.slug;$("#next").textContent="Next project: "+n.title}}
 const lb=$("#lb");if(lb){document.addEventListener("click",e=>{const im=e.target.closest("#more .tile img");if(im){e.preventDefault();lb.querySelector("img").src=im.src;lb.querySelector("img").alt=im.alt;lb.classList.add("open");lb.querySelector("button").focus()}});
  const c=()=>lb.classList.remove("open");lb.querySelector("button").onclick=c;addEventListener("keydown",e=>{if(e.key=="Escape")c()})}

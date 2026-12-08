@@ -96,3 +96,5 @@ nav a{font-size:1.2rem}.btn,input,select,textarea{font-size:1.2rem}
 .contact{display:grid;gap:32px;margin-top:20px}@media(min-width:900px){.contact{grid-template-columns:1.25fr 1fr;align-items:start}}
 .contact form{max-width:none}.info p{margin:0 0 14px}.info h3{margin-bottom:12px}
 .fl{display:flex;align-items:center;gap:10px}
+
+#cs .grid .tile img{object-fit:contain;background:var(--soft)}
